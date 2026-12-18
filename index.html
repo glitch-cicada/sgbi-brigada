@@ -1628,38 +1628,7 @@
       }
     }
 
-    // ==================== INICIALIZAÇÃO DO FIREBASE (COM FALLBACK SEGURO) ====================
-    async function initFirebasePersistence() {
-      const badge = document.getElementById("db-connection-badge");
-      try {
-        if (typeof __firebase_config !== "undefined" && __firebase_config) {
-          const firebaseConfig = JSON.parse(__firebase_config);
-          const app = initializeApp(firebaseConfig);
-          appState.auth = getAuth(app);
-          appState.db = getFirestore(app);
 
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(appState.auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(appState.auth);
-          }
-
-          appState.firebaseReady = true;
-          if (badge) {
-            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Nuvem Firestore Sincronizada`;
-          }
-          setupFirestoreListeners();
-        } else {
-          throw new Error("Configuração Firebase ausente no ambiente.");
-        }
-      } catch (err) {
-        appState.firebaseReady = false;
-        loadFromLocalStorage();
-        if (badge) {
-          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Modo Local (Base Limpa)`;
-        }
-      }
-    }
   // ==================== INICIALIZAÇÃO DO BANCO (BASE LIMPA) ====================
     async function initFirebasePersistence() {
       const badge = document.getElementById("db-connection-badge");
